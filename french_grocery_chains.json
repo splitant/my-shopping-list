@@ -1,0 +1,122 @@
+[
+  {
+    "name": "E.Leclerc",
+    "category": "hypermarket/supermarket",
+    "website": "https://e.leclerc",
+    "logo": "https://www.google.com/s2/favicons?domain=e.leclerc&sz=128"
+  },
+  {
+    "name": "Intermarché",
+    "category": "supermarket",
+    "website": "https://intermarche.com",
+    "logo": "https://www.google.com/s2/favicons?domain=intermarche.com&sz=128"
+  },
+  {
+    "name": "Carrefour",
+    "category": "hypermarket/supermarket",
+    "website": "https://carrefour.fr",
+    "logo": "https://www.google.com/s2/favicons?domain=carrefour.fr&sz=128"
+  },
+  {
+    "name": "Auchan",
+    "category": "hypermarket/supermarket",
+    "website": "https://auchan.fr",
+    "logo": "https://www.google.com/s2/favicons?domain=auchan.fr&sz=128"
+  },
+  {
+    "name": "Système U",
+    "category": "supermarket",
+    "website": "https://magasins-u.com",
+    "logo": "https://www.google.com/s2/favicons?domain=magasins-u.com&sz=128"
+  },
+  {
+    "name": "Lidl",
+    "category": "discount",
+    "website": "https://lidl.fr",
+    "logo": "https://www.google.com/s2/favicons?domain=lidl.fr&sz=128"
+  },
+  {
+    "name": "Aldi",
+    "category": "discount",
+    "website": "https://aldi.fr",
+    "logo": "https://www.google.com/s2/favicons?domain=aldi.fr&sz=128"
+  },
+  {
+    "name": "Netto",
+    "category": "discount",
+    "website": "https://netto.fr",
+    "logo": "https://www.google.com/s2/favicons?domain=netto.fr&sz=128"
+  },
+  {
+    "name": "Action",
+    "category": "non-food discount (some groceries)",
+    "website": "https://action.com",
+    "logo": "https://www.google.com/s2/favicons?domain=action.com&sz=128"
+  },
+  {
+    "name": "Monoprix",
+    "category": "city supermarket",
+    "website": "https://monoprix.fr",
+    "logo": "https://www.google.com/s2/favicons?domain=monoprix.fr&sz=128"
+  },
+  {
+    "name": "Franprix",
+    "category": "city convenience",
+    "website": "https://franprix.fr",
+    "logo": "https://www.google.com/s2/favicons?domain=franprix.fr&sz=128"
+  },
+  {
+    "name": "Grand Frais",
+    "category": "fresh food",
+    "website": "https://grandfrais.com",
+    "logo": "https://www.google.com/s2/favicons?domain=grandfrais.com&sz=128"
+  },
+  {
+    "name": "Picard",
+    "category": "frozen food",
+    "website": "https://picard.fr",
+    "logo": "https://www.google.com/s2/favicons?domain=picard.fr&sz=128"
+  },
+  {
+    "name": "Thiriet",
+    "category": "frozen food",
+    "website": "https://thiriet.com",
+    "logo": "https://www.google.com/s2/favicons?domain=thiriet.com&sz=128"
+  },
+  {
+    "name": "Biocoop",
+    "category": "organic",
+    "website": "https://biocoop.fr",
+    "logo": "https://www.google.com/s2/favicons?domain=biocoop.fr&sz=128"
+  },
+  {
+    "name": "Naturalia",
+    "category": "organic",
+    "website": "https://naturalia.fr",
+    "logo": "https://www.google.com/s2/favicons?domain=naturalia.fr&sz=128"
+  },
+  {
+    "name": "La Vie Claire",
+    "category": "organic",
+    "website": "https://lavieclaire.com",
+    "logo": "https://www.google.com/s2/favicons?domain=lavieclaire.com&sz=128"
+  },
+  {
+    "name": "Paris Store",
+    "category": "Asian supermarket",
+    "website": "https://paris-store.com",
+    "logo": "https://www.google.com/s2/favicons?domain=paris-store.com&sz=128"
+  },
+  {
+    "name": "Tang Frères",
+    "category": "Asian supermarket",
+    "website": "https://tang-freres.fr",
+    "logo": "https://www.google.com/s2/favicons?domain=tang-freres.fr&sz=128"
+  },
+  {
+    "name": "Salamarket",
+    "category": "halal wholesale, also open to individuals",
+    "website": "https://groupe-salamarket.fr",
+    "logo": "https://www.google.com/s2/favicons?domain=groupe-salamarket.fr&sz=128"
+  }
+]
