@@ -1,24 +1,25 @@
 # Mes courses
 
-Application Flutter (Android, iOS, Linux, macOS, Windows) pour gérer ses listes
-de courses. Tout est stocké localement, sans compte ni connexion.
+Flutter application (Android, iOS, Linux, macOS, Windows) for managing your
+shopping lists. Everything is stored locally, with no account or connection.
+The interface is in French.
 
-## Fonctionnalités
+## Features
 
-- Plusieurs listes, chacune avec un titre et ses magasins (champ autocomplete),
-  modifiables après la création.
-- Ajout rapide d'éléments, avec suggestion des saisies passées qui commencent
-  par le même texte.
-- Pas de doublon dans une liste : casse, accents et espaces superflus sont
-  ignorés, et un message prévient que l'élément est déjà présent.
-- Éléments à cocher / décocher ; les cochés passent en bas de la liste.
+- Several lists, each with a title and its stores (autocomplete field),
+  editable after creation.
+- Quick item entry, with suggestions from past entries that start with the
+  same text.
+- No duplicates within a list: case, accents and extra spaces are ignored,
+  and a message warns that the item is already present.
+- Items can be checked / unchecked; checked ones move to the bottom of the list.
 
-## Tester l'application
+## Trying the application
 
-### Version déjà compilée
+### Prebuilt version
 
-Les versions compilées se trouvent dans `build/`, qui n'est pas versionné : après
-un clone, générez-les d'abord (voir [Développement](#développement)).
+Built versions are located in `build/`, which is not versioned: after a clone,
+generate them first (see [Development](#development)).
 
 **Linux**
 
@@ -26,82 +27,82 @@ un clone, générez-les d'abord (voir [Développement](#développement)).
 ./build/linux/x64/release/bundle/my_shopping_list
 ```
 
-Si une bibliothèque GTK manque : `sudo apt install libgtk-3-0` (ou
-`libgtk-3-0t64` sur les Ubuntu récents).
+If a GTK library is missing: `sudo apt install libgtk-3-0` (or
+`libgtk-3-0t64` on recent Ubuntu versions).
 
-**Android** : copier `build/app/outputs/flutter-apk/app-release.apk` sur le
-téléphone, l'ouvrir et autoriser l'installation depuis une source inconnue. Ou,
-par USB avec `adb` et le débogage USB activé :
+**Android**: copy `build/app/outputs/flutter-apk/app-release.apk` to the
+phone, open it and allow installation from an unknown source. Or, over USB
+with `adb` and USB debugging enabled:
 
 ```sh
 adb install build/app/outputs/flutter-apk/app-release.apk
 ```
 
-### À vérifier
+### What to check
 
-- Ajouter « Lait », puis « lait » : le doublon est refusé avec un message.
-- Créer une deuxième liste et taper « la » : « Lait » est suggéré.
-- Fermer et rouvrir l'application : tout est conservé.
+- Add "Lait", then "lait": the duplicate is rejected with a message.
+- Create a second list and type "la": "Lait" is suggested.
+- Close and reopen the application: everything is preserved.
 
-## Développement
+## Development
 
-Prérequis : [Flutter](https://docs.flutter.dev/get-started/install) 3.50 ou plus
-récent (Dart ≥ 3.14.4), par exemple avec `sudo snap install flutter --classic`.
-Pour Android, il faut aussi le SDK Android (fourni par Android Studio).
+Prerequisites: [Flutter](https://docs.flutter.dev/get-started/install) 3.50 or
+later (Dart ≥ 3.14.4), for example with `sudo snap install flutter --classic`.
+For Android, the Android SDK is also required (provided by Android Studio).
 
 ```sh
-make deps-linux        # Debian/Ubuntu, une seule fois : paquets de compilation
-make setup             # dépendances Dart
-make run               # lance sur Linux
-make devices           # liste les appareils
-make run DEVICE=<id>   # lance sur un autre appareil
+make deps-linux        # Debian/Ubuntu, once only: build packages
+make setup             # Dart dependencies
+make run               # runs on Linux
+make devices           # lists devices
+make run DEVICE=<id>   # runs on another device
 ```
 
-Pendant `make run`, `r` recharge l'application après une modification et `q`
-quitte.
+During `make run`, `r` reloads the application after a change and `q`
+quits.
 
-`make` seul liste toutes les commandes (`check`, `build-linux`, `build-apk`…).
+`make` on its own lists all commands (`check`, `build-linux`, `build-apk`…).
 
-| Commande          | Résultat                                      |
+| Command           | Output                                        |
 | ----------------- | --------------------------------------------- |
 | `make build-linux`| `build/linux/x64/release/bundle/`             |
 | `make build-apk`  | `build/app/outputs/flutter-apk/app-release.apk` |
 
-L'APK est signé avec la clé de debug : il s'installe à la main, mais une
-[clé de signature](https://docs.flutter.dev/deployment/android#sign-the-app) est
-nécessaire pour le Play Store. macOS et iOS se compilent depuis un Mac, Windows
-depuis Windows.
+The APK is signed with the debug key: it can be installed manually, but a
+[signing key](https://docs.flutter.dev/deployment/android#sign-the-app) is
+required for the Play Store. macOS and iOS are built from a Mac, Windows
+from Windows.
 
-## Mettre à jour les magasins
+## Updating the stores
 
-Le catalogue est `french_grocery_chains.json`, à la racine. Il est embarqué dans
-l'application et relu à chaque démarrage : une nouvelle version de l'application
-met donc à jour les magasins toute seule.
+The catalog is `french_grocery_chains.json`, at the root. It is bundled in the
+application and read again at every startup: a new version of the application
+therefore updates the stores by itself.
 
-1. Modifier ou remplacer `french_grocery_chains.json`. Seul `name` est
-   obligatoire ; `category`, `website` et `logo` ne sont pas utilisés.
-2. Pour chaque nouvelle enseigne, ajouter un logo carré (256×256 conseillé) dans
-   `assets/logos/<identifiant>.png`. L'identifiant est le nom en minuscules, sans
-   accents, avec des tirets : « La Vie Claire » → `la-vie-claire.png`.
-3. Lancer `make test`, qui signale les logos manquants.
+1. Edit or replace `french_grocery_chains.json`. Only `name` is
+   required; `category`, `website` and `logo` are not used.
+2. For each new chain, add a square logo (256×256 recommended) in
+   `assets/logos/<identifier>.png`. The identifier is the name in lowercase,
+   without accents, with hyphens: "La Vie Claire" → `la-vie-claire.png`.
+3. Run `make test`, which reports missing logos.
 
-- **Renommer** une enseigne : ajouter `"id": "<ancien-identifiant>"` à son entrée
-  pour que les listes existantes restent associées.
-- **Retirer** une enseigne : elle n'est plus proposée, mais reste affichée dans
-  les listes qui l'utilisent.
+- **Renaming** a chain: add `"id": "<old-identifier>"` to its entry so that
+  existing lists remain associated with it.
+- **Removing** a chain: it is no longer offered, but is still displayed in
+  the lists that use it.
 
-## Données
+## Data
 
-Un seul fichier, `data.json`, dans le dossier de données de l'application (sous
-Linux : `~/.local/share/fr.splitant.my_shopping_list/`).
+A single file, `data.json`, in the application's data folder (on
+Linux: `~/.local/share/fr.splitant.my_shopping_list/`).
 
-## Licence
+## License
 
 Copyright © 2026 splitant
 
-Ce programme est un logiciel libre, distribué selon les termes de la
-[GNU General Public License v3.0](LICENSE) ou, à votre choix, de toute version
-ultérieure (`GPL-3.0-or-later`). Il est fourni sans aucune garantie.
+This program is free software, distributed under the terms of the
+[GNU General Public License v3.0](LICENSE) or, at your option, any later
+version (`GPL-3.0-or-later`). It comes with no warranty whatsoever.
 
-Les noms et logos des enseignes (`assets/logos/`) ne sont pas couverts par cette
-licence : ils restent la propriété de leurs détenteurs respectifs.
+The names and logos of the chains (`assets/logos/`) are not covered by this
+license: they remain the property of their respective owners.

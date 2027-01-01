@@ -1,45 +1,45 @@
 # CLAUDE.md
 
-Application Flutter de listes de courses (desktop + mobile), hors ligne.
-Interface, commentaires et documentation en français ; identifiants en anglais.
+Flutter shopping list application (desktop + mobile), offline.
+Interface and comments in French; documentation and identifiers in English.
 
-## Commandes
+## Commands
 
-- `make check` : formatage, analyse et tests. À lancer avant de conclure.
-- `flutter test test/app_state_test.dart` : un seul fichier de tests.
+- `make check`: formatting, analysis and tests. Run it before concluding.
+- `flutter test test/app_state_test.dart`: a single test file.
 - `make run DEVICE=linux`, `make build-linux`, `make build-apk`.
 
 ## Architecture
 
-- `lib/data/app_state.dart` : `AppState` (`ChangeNotifier`), toutes les règles
-  métier. Les widgets ne modifient les données que par ses méthodes.
-- `lib/data/storage.dart` : interface `Storage` et `FileStorage` (un fichier JSON,
-  écritures sérialisées et atomiques). Les tests utilisent `MemoryStorage`
+- `lib/data/app_state.dart`: `AppState` (`ChangeNotifier`), all the business
+  rules. Widgets only modify data through its methods.
+- `lib/data/storage.dart`: `Storage` interface and `FileStorage` (a JSON file,
+  serialized and atomic writes). Tests use `MemoryStorage`
   (`test/helpers.dart`).
-- `lib/models/` : classes immuables avec `copyWith` / `toJson` / `fromJson`.
-- `lib/utils/text.dart` : `normalize` (comparaisons) et `slugify` (identifiants).
-- `lib/pages/`, `lib/widgets/` : interface.
+- `lib/models/`: immutable classes with `copyWith` / `toJson` / `fromJson`.
+- `lib/utils/text.dart`: `normalize` (comparisons) and `slugify` (identifiers).
+- `lib/pages/`, `lib/widgets/`: interface.
 
-Pas de bibliothèque de gestion d'état : `AppState` est passé par constructeur et
-écouté avec `ListenableBuilder`.
+No state management library: `AppState` is passed through constructors and
+listened to with `ListenableBuilder`.
 
-## Règles à respecter
+## Rules to follow
 
-- Importer Material depuis `package:material_ui/material_ui.dart`, pas depuis
+- Import Material from `package:material_ui/material_ui.dart`, not from
   `package:flutter/material.dart`.
-- Doublons, suggestions et recherche de magasins comparent toujours via
-  `normalize`. Un élément coché compte comme déjà présent.
-- Entrée ajoute le texte saisi, jamais la suggestion affichée (« Lait » ne doit
-  pas devenir « Lait de coco »).
-- L'historique des suggestions survit à la suppression des éléments et listes.
-- Tout changement du format sauvegardé doit rester compatible avec les fichiers
-  existants : champs optionnels avec valeur par défaut dans `fromJson`.
+- Duplicates, suggestions and store search always compare through
+  `normalize`. A checked item counts as already present.
+- Enter adds the typed text, never the displayed suggestion ("Lait" must not
+  become "Lait de coco").
+- The suggestion history survives the deletion of items and lists.
+- Any change to the saved format must remain compatible with existing
+  files: optional fields with a default value in `fromJson`.
 
-## Catalogue des magasins
+## Store catalog
 
-`french_grocery_chains.json` (racine) est la source de vérité, embarquée comme
-asset et fusionnée dans `AppState.load` à chaque démarrage. L'identifiant vaut
-`slugify(name)` sauf champ `id` explicite ; le logo est
-`assets/logos/<id>.png` (le champ `logo` du JSON, une URL de favicon, est ignoré).
-Ne jamais changer l'identifiant d'une enseigne : les listes sauvegardées le
-référencent. Procédure de mise à jour : voir le README.
+`french_grocery_chains.json` (root) is the source of truth, bundled as an
+asset and merged in `AppState.load` at every startup. The identifier is
+`slugify(name)` unless there is an explicit `id` field; the logo is
+`assets/logos/<id>.png` (the JSON `logo` field, a favicon URL, is ignored).
+Never change a chain's identifier: saved lists reference it.
+Update procedure: see the README.
